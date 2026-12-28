@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092b58"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Writing Pad"><link rel="apple-touch-icon" href="./icon-192.png"><title>My Writing Pad</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#092b58 0%,#eaf2fc 34%,#f7f9fd 100%);color:#202938;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:620px;margin:auto;padding:18px 16px 40px;background:linear-gradient(180deg,rgba(7,35,73,.97) 0,rgba(7,35,73,.97) 150px,transparent 150px);min-height:100vh}
+h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:4px 0 3px;color:#fff}.hint{font-size:13px;color:#c5d7ee;margin-bottom:22px}
+.reminderbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px 0 12px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.12);color:#eaf3ff;font-size:12px}.reminderbar button{padding:8px 11px;font-size:12px;white-space:nowrap}
+.tabs{display:flex;align-items:center;gap:14px;overflow-x:auto;border-bottom:1px solid #dfe7f2;margin:12px 0 16px;background:#fff;border-radius:15px 15px 0 0;padding:0 10px}.tab-actions{display:flex;gap:6px;margin-left:auto;flex-shrink:0}.tab-actions button{padding:7px 10px;font-size:12px;border-radius:9px;white-space:nowrap}.tabs label{white-space:nowrap;flex-shrink:0}
+.tabs label{padding:10px 2px 12px;color:#7b8491;font-size:15px;cursor:pointer}
+.tabs input{accent-color:#276bd2;margin-right:6px}
+.tabs label:has(input:checked){color:#1769d2;font-weight:650;border-bottom:2px solid #1769d2}
+textarea{display:block;width:100%;min-height:112px;border:0;outline:0;resize:vertical;font:16px/1.8 system-ui,sans-serif;color:#202938;padding:8px 2px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#e9eef5 35px,#fff 36px);border-radius:0}
+textarea::placeholder{color:#a5adba}
+.due-label{display:block;font-size:13px;color:#8993a2;margin:12px 2px 3px}
+#dueDate,#dueTime{display:block;width:100%;min-width:0;border:1px solid #dce5f1;border-radius:11px;padding:10px 8px;margin:0;background:#fff;color:#526071;font:13px system-ui,sans-serif;outline:none}
+.entrybar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 25px}
+.daily{font-size:13px;color:#707b89;display:flex;align-items:center;gap:7px}.daily input{accent-color:#1769d2;width:17px;height:17px}
+#repeat{width:100%;min-width:0;border:1px solid #dce5f1;border-radius:11px;padding:10px 7px;margin:0;background:#fff;color:#526071;font:13px system-ui,sans-serif;outline:none}
+.due-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;margin:8px 0 10px}.due-row label{display:block;font-size:11px;color:#7c8ba0;margin:0 0 4px 2px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 6px}.sumcard{border:1px solid #dce6f5;border-radius:16px;padding:10px 8px;background:linear-gradient(145deg,#fff,#edf4ff);color:#29476f;text-align:center;box-shadow:0 6px 16px rgba(4,24,52,.16);min-height:68px}.sumcard b{display:block;font-size:12px;letter-spacing:.3px}.sumcard span{display:block;font-size:21px;font-weight:800;margin-top:2px}.sumcard.active{background:#dceaff;border-color:#7eabe9;color:#1258ac;transform:translateY(-1px)}.entry{background:rgba(255,255,255,.94);border-radius:15px;margin:9px 0;padding:14px 11px;border:1px solid #dce6f2;box-shadow:0 5px 15px rgba(24,53,91,.07)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:8px 0 10px;scrollbar-width:thin}.filters button{white-space:nowrap;flex-shrink:0;padding:8px 12px;border:1px solid #e3e9f1;background:#fff;color:#667386;font-size:12px;font-weight:550}.filters button.active{background:#eaf2ff;border-color:#9dbff4;color:#1769d2}
+button{border:0;border-radius:11px;padding:11px 18px;background:linear-gradient(135deg,#1769d2,#2f83e8);color:white;font-size:14px;font-weight:650;box-shadow:0 4px 10px rgba(23,105,210,.16)}
+.sectiontitle{font-size:14px;color:#8a94a2;margin:0 0 8px;font-weight:600}
+.entries{border-top:1px solid #edf0f4}
+.entry{display:flex;align-items:flex-start;gap:11px;padding:13px 2px;border-bottom:1px solid #edf0f4}
+.entry input{width:18px;height:18px;margin:3px 0 0;accent-color:#1769d2;flex-shrink:0}
+.entrytext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
+.entry.done .entrytext{text-decoration:line-through;color:#a0a8b3}
+.entry small{display:block;color:#a0a8b3;font-size:11px;margin-top:4px}
+.del{background:transparent;color:#9aa3af;padding:2px 5px;font-size:18px;font-weight:400}
+.empty{color:#a0a8b3;font-size:14px;padding:18px 2px}
+</style></head>
+<body><main>
+<h1>My Writing Pad</h1><div class="hint">A simple place to write down your tasks.</div>
+<div class="reminderbar"><span id="reminderStatus">🔔 Reminders are off</span><button type="button" id="enableReminders">Enable Reminders</button></div>
+<div class="summary" id="summaryCards">
+<button class="sumcard" data-filter="today"><b>🔴 T</b><span id="cnt-today">0</span></button>
+<button class="sumcard" data-filter="tomorrow"><b>🟠 T+1</b><span id="cnt-tomorrow">0</span></button>
+<button class="sumcard" data-filter="day2"><b>🟡 D+2</b><span id="cnt-day2">0</span></button>
+<button class="sumcard" data-filter="weekend"><b>📅 WKND</b><span id="cnt-weekend">0</span></button>
+<button class="sumcard" data-filter="monthend"><b>🗓 M-END</b><span id="cnt-monthend">0</span></button>
+<button class="sumcard" data-filter="routine"><b>🔁 DR</b><span id="cnt-routine">0</span></button>
+</div>
+<div class="tabs" id="tabs"></div>
+<textarea id="newTask" placeholder="Write something here..."></textarea>
+<div class="due-row">
+<div><label for="dueDate">DUE DATE</label><input id="dueDate" type="date" aria-label="Due date"></div>
+<div><label for="dueTime">TIME</label><input id="dueTime" type="time" aria-label="Due time"></div>
+<div><label for="repeat">REPEAT</label><select id="repeat" aria-label="Repeat task"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+</div>
+<div class="entrybar">
+<label class="daily"><input type="checkbox" id="daily">🔁 Daily routine (repeat every day)</label>
+<button id="addBtn">＋ Add</button>
+</div>
+<div class="filters" id="filters" style="display:none"></div><div class="sectiontitle" id="listTitle">Office Tasks</div>
+<div class="entries" id="entries"></div>
+</main>
+<script>
+const KEY='myTodoManager.v2',CATKEY='myWritingPad.categories.v1';let items=[],categories=['Office','Personal'],activeFilter='all',editingId=null,lastTap=0,selectedCategory='Personal';
+try{const saved=JSON.parse(localStorage.getItem(CATKEY)||'null');if(Array.isArray(saved)&&saved.length)categories=[...new Set(['Office','Personal',...saved].map(x=>String(x).trim()).filter(Boolean))]}catch(e){}
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+const $=id=>document.getElementById(id);const category=()=>selectedCategory;
+function renderTabs(){ $('tabs').innerHTML=categories.map((c,i)=>`<label><input type="radio" name="category" value="${escapeText(c)}" ${c===selectedCategory?'checked':''}>${escapeText(c)}</label>`).join('')+`<div class="tab-actions"><button type="button" id="newCat">＋ New</button><button type="button" id="editCat">✎ Edit</button></div>`;document.querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener('change',()=>{selectedCategory=r.value;activeFilter='all';render()}));$('newCat').onclick=()=>{const name=prompt('Enter new category name:');if(!name||!name.trim())return;const clean=name.trim();if(categories.some(c=>c.toLowerCase()===clean.toLowerCase())){alert('This category already exists.');return}categories.push(clean);selectedCategory=clean;localStorage.setItem(CATKEY,JSON.stringify(categories));renderTabs();render()};$('editCat').onclick=()=>{const old=selectedCategory;if(old==='Office'||old==='Personal'){alert('Office and Personal are default categories and cannot be renamed. You can rename a new category.');return}const name=prompt('Edit category name:',old);if(!name||!name.trim())return;const clean=name.trim();if(categories.some(c=>c!==old&&c.toLowerCase()===clean.toLowerCase())){alert('This category already exists.');return}categories=categories.map(c=>c===old?clean:c);items=items.map(x=>x.category===old?{...x,category:clean}:x);selectedCategory=clean;localStorage.setItem(CATKEY,JSON.stringify(categories));localStorage.setItem(KEY,JSON.stringify(items));renderTabs();render()}}
+function syncNative(){try{if(window.AndroidBridge&&AndroidBridge.syncReminders)AndroidBridge.syncReminders(JSON.stringify(items))}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));syncNative();render()}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateValue(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nextDue(due,repeat){const base=due?new Date(due+'T12:00:00'):new Date();if(repeat==='daily')base.setDate(base.getDate()+1);else if(repeat==='weekly')base.setDate(base.getDate()+7);else if(repeat==='monthly'){const day=base.getDate();base.setDate(1);base.setMonth(base.getMonth()+1);const last=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();base.setDate(Math.min(day,last))}return dateValue(base)}
+function applyPendingRollover(){
+ const today=localDateOffset(0);let changed=false;
+ items=items.map(x=>{
+   if(x.done||!x.due||x.due>=today)return x;
+   const old=new Date(x.due+'T12:00:00'),now=new Date(today+'T12:00:00');
+   const days=Math.max(1,Math.floor((now-old)/86400000));
+   changed=true;
+   return {...x,due:today,overdue:true,overdueDays:(Number(x.overdueDays)||0)+days};
+ });
+ if(changed)localStorage.setItem(KEY,JSON.stringify(items));
+}
+function localDateOffset(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dateValue(d)}
+function weekendDates(){const d=new Date();let day=d.getDay();let sat=new Date(d);sat.setDate(d.getDate()+((6-day+7)%7));let sun=new Date(sat);sun.setDate(sat.getDate()+1);return [dateValue(sat),dateValue(sun)]}
+function matches(x,f){if(f==='routine')return !!x.daily;if(f==='today')return x.due===localDateOffset(0);if(f==='tomorrow')return x.due===localDateOffset(1);if(f==='day2')return x.due===localDateOffset(2);if(f==='weekend')return weekendDates().includes(x.due);if(f==='monthend'){if(!x.due)return false;const d=new Date();const end=new Date(d.getFullYear(),d.getMonth()+1,0);const start=new Date(end);start.setDate(end.getDate()-2);return x.due>=dateValue(start)&&x.due<=dateValue(end)}if(f==='daily'||f==='weekly'||f==='monthly')return (x.repeat||'none')===f;return true}
+function render(){const cat=category();$('listTitle').textContent=cat+' Tasks';let visible=items.filter(x=>x.category===cat&&matches(x,activeFilter));if(activeFilter==='all'||activeFilter==='planned')visible.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.dueTime||'').localeCompare(b.dueTime||''));document.querySelectorAll('#summaryCards button').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter));const counts={today:0,tomorrow:0,day2:0,weekend:0,monthend:0,routine:0};items.filter(x=>x.category===cat&&!x.done).forEach(x=>Object.keys(counts).forEach(k=>{if(matches(x,k))counts[k]++}));Object.keys(counts).forEach(k=>$('cnt-'+k).textContent=counts[k]);$('entries').innerHTML=visible.length?visible.map(x=>`<div class="entry ${x.done?'done':''}" data-id="${escapeText(x.id)}"><input type="checkbox" ${x.done?'checked':''} aria-label="Mark completed" onchange="toggleItem('${x.id}')"><div class="entrytext" data-edit="${escapeText(x.id)}">${x.overdue?'<span aria-label="Overdue">🔴 </span>':(x.due===localDateOffset(0)?'<span aria-label="Due today">🟠 </span>':'')}${escapeText(x.text)}${(x.due||x.dueTime)?'<small>Due: '+[x.due?escapeText(x.due):'',x.dueTime?escapeText(x.dueTime):''].filter(Boolean).join(' at ')+'</small>':''}${x.daily?'<small>Daily routine</small>':''}${x.repeat&&x.repeat!=='none'?'<small>Repeats: '+({daily:'Daily',weekly:'Weekly',monthly:'Monthly'}[x.repeat])+'</small>':''}</div><button class="del" aria-label="Delete task" onclick="deleteItem('${x.id}')">×</button></div>`).join(''):'<div class="empty">Nothing written yet.</div>';document.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',()=>{const now=Date.now();if(now-lastTap<360){editItem(el.dataset.edit);lastTap=0}else lastTap=now}))}
+function editItem(id){const x=items.find(t=>t.id===id);if(!x)return;editingId=id;$('newTask').value=x.text;$('dueDate').value=x.due||'';$('dueTime').value=x.dueTime||'';$('repeat').value=x.repeat||'none';$('daily').checked=!!x.daily;selectedCategory=x.category;if(!categories.includes(selectedCategory))categories.push(selectedCategory);renderTabs();$('addBtn').textContent='Save';window.scrollTo({top:0,behavior:'smooth'});$('newTask').focus()}
+document.querySelectorAll('#summaryCards button').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;render()}));
+$('addBtn').onclick=()=>{const text=$('newTask').value.trim();if(!text)return;const record={text,category:category(),due:$('dueDate').value,dueTime:$('dueTime').value,daily:$('daily').checked,repeat:$('daily').checked?'daily':$('repeat').value,done:false};if(editingId){items=items.map(x=>x.id===editingId?{...x,...record}:x);editingId=null;$('addBtn').textContent='＋ Add'}else items.unshift({...record,id:String(Date.now())+Math.random().toString(16).slice(2)});$('newTask').value='';$('dueDate').value='';$('dueTime').value='';$('daily').checked=false;$('repeat').value='none';save()};
+
+window.toggleItem=id=>{const task=items.find(x=>x.id===id);if(!task)return;if(!task.done&&(task.daily||['daily','weekly','monthly'].includes(task.repeat||'none'))){const upcoming={...task,id:String(Date.now())+Math.random().toString(16).slice(2),due:nextDue(task.due,task.repeat),done:false};items=items.map(x=>x.id===id?{...x,done:true}:x);items.unshift(upcoming)}else items=items.map(x=>x.id===id?{...x,done:!x.done}:x);save()};
+window.deleteItem=id=>{items=items.filter(x=>x.id!==id);save()};
+
+const REMINDER_KEY='mwp_notified_reminders_v1';
+function readNotified(){try{return JSON.parse(localStorage.getItem(REMINDER_KEY)||'{}')}catch(e){return {}}}
+function reminderPermissionStatus(){
+ const status=$('reminderStatus'),btn=$('enableReminders');
+ if(!('Notification' in window)){status.textContent='🔔 Notifications are not supported in this browser';btn.disabled=true;return}
+ if(Notification.permission==='granted'){status.textContent='🔔 Reminders enabled';btn.textContent='Enabled';btn.disabled=true}
+ else if(Notification.permission==='denied'){status.textContent='🔕 Notifications blocked — allow them in browser site settings';btn.textContent='Blocked'}
+ else{status.textContent='🔔 Reminders are off';btn.textContent='Enable Reminders'}
+}
+$('enableReminders').addEventListener('click',async()=>{
+ if(!('Notification' in window)){alert('Notifications are not supported in this browser.');return}
+ try{const permission=await Notification.requestPermission();reminderPermissionStatus();if(permission==='granted'){checkReminders();alert('Reminders enabled. The app checks due tasks while it is open. For reliable alerts when fully closed, server push or a native Android app is required.')}}catch(e){alert('Could not enable notifications. Please check browser permissions.')}
+});
+function checkReminders(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=new Date(),notified=readNotified();let changed=false;
+ items.forEach(x=>{
+   if(x.done||!x.due||!x.dueTime)return;
+   const dueAt=new Date(x.due+'T'+x.dueTime+':00');
+   if(Number.isNaN(dueAt.getTime())||now<dueAt)return;
+   const stamp=x.id+'|'+x.due+'|'+x.dueTime;
+   if(notified[stamp])return;
+   try{
+     const n=new Notification('My Writing Pad — Task Due',{body:x.text,tag:'mwp-'+String(x.id),icon:'./icon-192.png'});
+     n.onclick=()=>{window.focus();n.close()};
+     notified[stamp]=Date.now();changed=true;
+   }catch(e){}
+ });
+ if(changed)localStorage.setItem(REMINDER_KEY,JSON.stringify(notified));
+}
+reminderPermissionStatus();
+checkReminders();
+setInterval(checkReminders,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+window.addEventListener('focus',checkReminders);
+
+applyPendingRollover();if(!categories.includes('Personal'))categories.push('Personal');renderTabs();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();syncNative();
+</script></body></html>

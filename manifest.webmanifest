@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "My Writing Pad",
+  "short_name": "Writing Pad",
+  "description": "A simple offline-friendly personal and office task pad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf2fc",
+  "theme_color": "#092b58",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
